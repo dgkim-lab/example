@@ -1,0 +1,36 @@
+services:
+  app:
+    # See above for a full list of other image sources, e.g. GHCR
+    image: manyfold3d/manyfold-solo:latest
+    ports:
+      - 3214:3214
+    volumes:
+      # Add a volume where a database file should be created. Plugins are also stored here.
+      # IMPORTANT: Don't change the part after the colon, it needs to be at /config
+      - ./config:/config
+      # Add a filesystem volume for your model library (or multiple if
+      # you want multiple libraries), in the form <local_path>:<container_path>.
+      # The local path could be a folder that already contains models, in which case Manyfold
+      # will scan and import them, or it could be empty.
+      # The container path can be anything; you will need to enter it in the "new library" form.
+      - ./models:/models
+    environment:
+      # THIS IS ADDED BY DGKIM, TO ALLOW WEAK PASSWORD
+      MIN_PASSWORD_SCORE: 0
+      SECRET_KEY_BASE: a_nice_long_random_string
+      PUID: 10001
+      PGID: 100
+      # For details of other optional environment variables, including features such
+      # as multiuser mode, visit https://manyfold.app/sysadmin/configuration.html
+    #restart: unless-stopped
+    # Optional, but recommended for better security
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
+
