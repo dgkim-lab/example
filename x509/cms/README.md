@@ -23,6 +23,20 @@ cmp input.zip restored.zip
 현재 작업 폴더의 `keys/Alice/cert.pem`은 공개 인증서이고 `key.pem`은 암호 없는 실습용 개인 키다.
 공개 인증서만 공유한다. Git은 keys 폴더와 PEM, CER, CMS 파일을 무시한다.
 
+### pass에 저장한 인증서와 개인 키로 암호화 및 복호화
+
+Bash와 `/dev/fd`를 지원하는 환경에서 다음과 같이 실행한다.
+
+```sh
+./encrypt.sh --pass Alice < input.zip > message.cms
+./decrypt.sh --pass Alice < message.cms > restored.zip
+```
+
+암호화는 `x509/cn=Alice/cert.pem`만 읽는다. 복호화는 `x509/cn=Alice/key.pem`도 읽는다.
+두 항목 모두 PEM 형식으로 저장한다. YubiKey로 pass를 보호하면 인증서를 읽을 때도 PIN을 요청할 수 있다.
+개인 키는 파이프로 OpenSSL에 전달한다.
+항목을 읽지 못하면 중단한다. 옵션을 생략하면 기존처럼 로컬 파일을 사용한다.
+
 ## Windows PowerShell 5.1
 
 ```powershell
