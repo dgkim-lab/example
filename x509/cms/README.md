@@ -83,6 +83,25 @@ ZIP이나 이미지도 가능하다. 파일 전체와 변환된 문자열을 메
 Get-ChildItem Cert:\CurrentUser\My -DocumentEncryptionCert
 ```
 
+### S/MIME 인증서를 사용하는 경우
+
+기존 스크립트는 PowerShell의 `Protect-CmsMessage`로 문서 암호화 인증서를 사용한다. S/MIME 인증서는 PowerShell에서 .NET의 `EnvelopedCms`를 호출해 사용할 수 있다. 두 방식 모두 표준 CMS를 생성한다. [PowerShell CMS 문서](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/protect-cmsmessage?view=powershell-5.1)
+
+`encrypt-envelopedcms.ps1`은 `Cert:\CurrentUser\My`에서 이메일이 일치하는 인증서 하나를 선택한다. `decrypt-envelopedcms.ps1`은 암호문에 해당하는 개인 키를 사용한다.
+
+```powershell
+.\encrypt-envelopedcms.ps1 -EmailAddress alice@example.com -Message '안녕하세요!' |
+    Set-Content message.cms -Encoding ascii
+.\decrypt-envelopedcms.ps1 -Path message.cms
+
+.\encrypt-envelopedcms.ps1 -EmailAddress alice@example.com -Path input.zip |
+    Set-Content file.cms -Encoding ascii
+.\decrypt-envelopedcms.ps1 -Path file.cms -OutFile restored.zip
+(Get-FileHash input.zip).Hash -eq (Get-FileHash restored.zip).Hash
+```
+
+파일은 원본 바이트를 암호화하므로 복호화할 때 `-OutFile`을 지정한다. OpenSSL의 `cms -decrypt -inform PEM`으로도 복원할 수 있다. 기존 `decrypt.ps1 -OutFile`은 복호화한 내용이 Base64 문자열인 경우에 사용한다.
+
 ## OpenSSL 3에서 Windows 수신자에게 보내기
 
 Windows에서 공개 인증서만 내보내고 Alice.cer를 OpenSSL 쪽에 복사한다.
