@@ -32,7 +32,29 @@ Bash와 `/dev/fd`를 지원하는 환경에서 다음과 같이 실행한다.
 ./decrypt.sh --pass Alice < message.cms > restored.zip
 ```
 
-암호화는 `x509/cn=Alice/cert.pem`만 읽는다. 복호화는 `x509/cn=Alice/key.pem`도 읽는다.
+Sectigo에서 발급받은 S/MIME 인증서처럼 이메일 주소로 관리할 때는 해당 주소를 사용한다.
+
+```sh
+./encrypt.sh --pass alice@example.com < input.zip > message.cms
+./decrypt.sh --pass alice@example.com < message.cms > restored.zip
+```
+
+| `--pass`에 전달하는 값 | pass 경로 |
+| --- | --- |
+| `Alice` 또는 `cn=Alice` | `x509/cn=Alice/` |
+| `alice@example.com` 또는 `email=alice@example.com` | `x509/email=alice@example.com/` |
+
+입력한 식별자의 대소문자를 그대로 사용해 pass 경로를 선택한다.
+
+발급기관별로 정리한 항목은 `--pass-entry`에 저장소 루트 기준 디렉터리 경로를 전달한다.
+예를 들어 `x509/sectigo/alice@example.com/`에 PEM 항목을 저장했다면 다음과 같이 실행한다.
+
+```sh
+./encrypt.sh --pass-entry 'x509/sectigo/alice@example.com' < input.zip > message.cms
+./decrypt.sh --pass-entry 'x509/sectigo/alice@example.com' < message.cms > restored.zip
+```
+
+암호화는 해당 경로의 `cert.pem`을 읽고, 복호화는 `key.pem`도 읽는다.
 두 항목 모두 PEM 형식으로 저장한다. YubiKey로 pass를 보호하면 인증서를 읽을 때도 PIN을 요청할 수 있다.
 개인 키는 파이프로 OpenSSL에 전달한다.
 항목을 읽지 못하면 중단한다. 옵션을 생략하면 기존처럼 로컬 파일을 사용한다.
