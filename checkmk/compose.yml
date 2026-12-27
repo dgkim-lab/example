@@ -1,0 +1,16 @@
+services:
+  checkmk:
+    image: checkmk/check-mk-community:2.5.0-latest
+    environment:
+      CMK_PASSWORD: "${CMK_PASSWORD:?Set CMK_PASSWORD before starting Checkmk}"
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:8080:5000"
+    volumes:
+      - sites:/omd/sites
+    tmpfs:
+      - /opt/omd/sites/cmk/tmp:uid=1000,gid=1000
+    restart: unless-stopped
+
+volumes:
+  sites:
