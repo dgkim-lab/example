@@ -1,0 +1,2 @@
+achan 1
+logout

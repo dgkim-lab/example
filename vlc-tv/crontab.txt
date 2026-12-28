@@ -1,0 +1,5 @@
+0 6 * * * /home/dgkim/bin/volume255.sh > /tmp/vlc-volume.log 2>&1
+19 6 * * * /home/dgkim/bin/volume0.sh > /tmp/vlc-volume.log 2>&1
+27 6 * * * /home/dgkim/bin/volume255.sh > /tmp/vlc-volume.log 2>&1
+54 6 * * * /home/dgkim/bin/volume0.sh > /tmp/vlc-volume.log 2>&1
+
