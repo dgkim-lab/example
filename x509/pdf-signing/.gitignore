@@ -1,0 +1,10 @@
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+
+# Signed PDFs embed public certificates.
+signed-*.pdf

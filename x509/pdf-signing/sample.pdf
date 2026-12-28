@@ -1,0 +1,50 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 765 >>
+stream
+0.06 0.18 0.29 rg 0 630 595 212 re f
+0.35 0.88 0.78 rg 54 766 32 4 re f
+BT /B 11 Tf 54 738 Td (X.509   /   TEST DOCUMENT) Tj
+1 g /B 32 Tf 0 -57 Td (PDF signing sample) Tj ET
+0.06 0.18 0.29 rg
+BT /B 16 Tf 54 565 Td (Verification exercise) Tj
+/R 12 Tf 0 -30 Td (Sign a copy of this document with your X.509 certificate.) Tj
+0 -20 Td (Open the signed copy and verify the signature and document integrity.) Tj
+/B 11 Tf 0 -70 Td (DOCUMENT ID) Tj /R 12 Tf 135 0 Td (SAMPLE-001) Tj
+/B 11 Tf -135 -30 Td (REFERENCE TEXT) Tj /R 12 Tf 135 0 Td (The quick brown fox jumps over the lazy dog.) Tj
+/B 11 Tf -135 -120 Td (VISIBLE SIGNATURE (OPTIONAL)) Tj ET
+0.65 0.75 0.8 RG 54 145 487 130 re S
+54 80 m 541 80 l S
+BT /R 10 Tf 54 58 Td (SAMPLE-001) Tj 435 0 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000255 00000 n 
+0000000325 00000 n 
+0000000400 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1215
+%%EOF
